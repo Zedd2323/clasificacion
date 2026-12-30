@@ -1,0 +1,18 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip -o clasificacion.zip
+      - run: bash ./gradlew build
+        working-directory: clasificacion
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clasificacion-mod
+          path: clasificacion/build/libs/*.jar
